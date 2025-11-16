@@ -4,10 +4,11 @@ import (
 	"archive/tar"
 	"compress/gzip"
 	"fmt"
-	"github.com/CopilotIQ/opa-tests/testing"
 	"io"
 	"os"
 	"path/filepath"
+
+	"github.com/CopilotIQ/opa-tests/testing"
 )
 
 var (

@@ -5,9 +5,10 @@
 package testing
 
 import (
-	"github.com/massenz/slf4go/logging"
 	"path/filepath"
 	"strings"
+
+	"github.com/massenz/slf4go/logging"
 )
 
 const (

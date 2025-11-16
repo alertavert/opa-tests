@@ -8,13 +8,14 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	. "github.com/CopilotIQ/opa-tests/testing"
-	. "github.com/CopilotIQ/opa-tests/testing/internals"
-	slf4go "github.com/massenz/slf4go/logging"
 	"os"
 	"path/filepath"
 	"strings"
 	"time"
+
+	. "github.com/CopilotIQ/opa-tests/testing"
+	. "github.com/CopilotIQ/opa-tests/testing/internals"
+	slf4go "github.com/massenz/slf4go/logging"
 )
 
 const (

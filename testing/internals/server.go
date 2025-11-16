@@ -3,11 +3,13 @@ package internals
 import (
 	"context"
 	"fmt"
-	"github.com/testcontainers/testcontainers-go"
-	"github.com/testcontainers/testcontainers-go/wait"
+	"io"
 	"net/http"
+	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/testcontainers/testcontainers-go"
 )
 
 // This package contains all the code necessary to run a self-contained OPA
@@ -19,7 +21,7 @@ import (
 const (
 	// OpaImage is the Docker image to be used for tests.
 	// TODO: make the OPA version a configuration value
-	OpaImage     = "openpolicyagent/opa:0.47.4"
+	OpaImage     = "openpolicyagent/opa:1.10.1"
 	OpaPort      = "8181"
 	OpaBundleDir = "/etc/opa/bundles"
 )
@@ -50,7 +52,7 @@ func NewOpaContainer(ctx context.Context, bundlePath string) (*OpaServer, error)
 		},
 		Cmd: []string{"run", "--server", "--addr", fmt.Sprintf(":%s", OpaPort),
 			filepath.Join(OpaBundleDir, bundle)},
-		WaitingFor: wait.ForHTTP("/health").WithPort(OpaPort),
+		// WaitingFor: wait.ForLog("Server listening on :8181"), // wait for server start
 	}
 	container, err := testcontainers.GenericContainer(ctx, testcontainers.GenericContainerRequest{
 		ContainerRequest: req,
@@ -59,6 +61,20 @@ func NewOpaContainer(ctx context.Context, bundlePath string) (*OpaServer, error)
 	if err != nil {
 		return nil, err
 	}
+
+	// Capture logs to see any errors in the Rego policies loading.
+	logReader, err := container.Logs(ctx)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// Stream logs live
+	go func() {
+		_, err := io.Copy(os.Stdout, logReader)
+		if err != nil {
+			log.Println("Error streaming logs:", err)
+		}
+	}()
 
 	mappedPort, err := container.MappedPort(ctx, OpaPort)
 	if err != nil {

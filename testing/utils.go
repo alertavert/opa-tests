@@ -6,8 +6,9 @@ package testing
 
 import (
 	"encoding/json"
-	"gopkg.in/yaml.v2"
 	"os"
+
+	"gopkg.in/yaml.v2"
 )
 
 func ReadManifest(path string) *BundleManifest {

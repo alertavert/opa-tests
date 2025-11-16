@@ -4,13 +4,14 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	. "github.com/CopilotIQ/opa-tests/testing"
 	"io"
 	"math"
 	"net/http"
 	"runtime"
 	"strings"
 	"sync"
+
+	. "github.com/CopilotIQ/opa-tests/testing"
 )
 
 const (
